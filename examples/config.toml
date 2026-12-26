@@ -1,0 +1,39 @@
+# Copy to ~/.config/pocket-fleet/config.toml and edit. Keep the real file out of git.
+# 复制到 ~/.config/pocket-fleet/config.toml 再修改。真实配置不要提交到 git。
+
+[hub]
+# Where tasks, leases and logs are kept.          任务、租约、日志的存放位置
+home = "~/.local/share/pocket-fleet"
+# Folder the Claude phone app opens.              手机 Claude App 打开的目录
+phone_dir = "~/fleet"
+# Messages printed by agentctl: "en" or "zh".     agentctl 的输出语言
+language = "en"
+
+[agents]
+projects_dir = "~/code"     # where a task without --dir gets a new folder
+max_parallel = 2            # agents running at once; raise it if the hub has more RAM
+stall_minutes = 45          # report a task that has been silent for this long
+codex_daily_usd = 5.0       # Codex is billed per token: refuse new work above this
+# SQLite database of CC Switch, used to read today's Codex cost. Without it the cost is
+# unknown and every Codex task needs --over-budget.
+# codex_cost_db = "~/.cc-switch/cc-switch.db"
+
+[worker]
+name = "MY-PC"                        # must equal %COMPUTERNAME%; checked before every command
+ssh_host = "me@192.0.2.10"            # user@address, or a Host from ~/.ssh/config
+# host_key_alias = "my-pc"            # name of the host key in known_hosts, if it differs
+ipv4 = "192.0.2.10"                   # wired address on the same LAN, for Wake-on-LAN
+mac = "00:00:5e:00:53:01"             # wired network card
+wake_interface = "en0"                # hub interface on that LAN
+node_dir = 'C:\Users\me\AppData\Local\PocketFleet'
+wsl = true
+gpu_power_limit_w = 0                 # 0 = leave power out of the utilisation summary
+# Never start a lease over, or shut down on top of, processes whose command line matches:
+# protected_processes = '(?i)backup-job\.ps1'
+
+[worker.groups]                       # jobs of one kind running at the same time
+gpu = 1
+cpu = 2
+io = 2
+wsl = 1
+default = 4

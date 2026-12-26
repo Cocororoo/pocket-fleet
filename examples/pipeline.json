@@ -1,0 +1,13 @@
+{
+  "name": "render-and-mux",
+  "defaults": {"target": "win"},
+  "steps": [
+    {"name": "smoke", "group": "gpu",
+     "command": "& 'D:\\work\\tools\\render_pool.ps1' -BlendFile 'D:\\work\\demo\\scene.blend' -OutDir 'D:\\work\\demo' -StartFrame 1 -EndFrame 240 -SmokeTest"},
+    {"name": "render", "group": "gpu", "after": ["smoke"],
+     "progress_glob": "D:\\work\\demo\\frames\\frame_*.png", "progress_total": 240,
+     "command": "& 'D:\\work\\tools\\render_pool.ps1' -BlendFile 'D:\\work\\demo\\scene.blend' -OutDir 'D:\\work\\demo' -StartFrame 1 -EndFrame 240"},
+    {"name": "mux", "group": "io", "after": ["render"],
+     "command": "ffmpeg.exe -y -framerate 30 -start_number 1 -i 'D:\\work\\demo\\frames\\frame_%04d.png' -c:v h264_nvenc -cq 18 -pix_fmt yuv420p 'D:\\work\\demo\\out.mp4'"}
+  ]
+}
