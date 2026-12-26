@@ -29,6 +29,8 @@ cp -R examples/phone-folder/. ~/fleet/
 cd ~/fleet && claude                 # 确认一次“信任此目录”，然后退出
 ```
 
+Claude 第一次请求运行 `agentctl list`、`show`、`wait` 或 `history` 时，选择始终允许即可，它们只读取信息或等待。
+
 回到仓库目录：
 
 ```bash
