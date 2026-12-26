@@ -29,6 +29,8 @@ cp -R examples/phone-folder/. ~/fleet/
 cd ~/fleet && claude                 # accept the trust question once, then leave
 ```
 
+When Claude first asks to run `agentctl list`, `show`, `wait` or `history`, choose to always allow it. They only read or wait.
+
 Back in the repository:
 
 ```bash
